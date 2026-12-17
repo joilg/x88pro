@@ -1,0 +1,20 @@
+From: joilg <joilg@users.noreply.github.com>
+Subject: [PATCH] rockchip: support W132D and its SARADC download key
+
+Use a minimal U-Boot board tree for eMMC, UART and the download key.
+Match the RK3528 ADC by compatible so the native adc node can be reused.
+Linux receives its own separately maintained DTB through extlinux.
+
+diff --git a/arch/arm/mach-rockchip/boot_mode.c b/arch/arm/mach-rockchip/boot_mode.c
+--- a/arch/arm/mach-rockchip/boot_mode.c
++++ b/arch/arm/mach-rockchip/boot_mode.c
+@@ -51,7 +51,8 @@
+ 
+ 	ret = -ENODEV;
+ 	uclass_foreach_dev(dev, uc) {
+-		if (!strncmp(dev->name, "saradc", 6)) {
++		if (device_is_compatible(dev, "rockchip,rk3528-saradc") ||
++		    !strncmp(dev->name, "saradc", 6)) {
+ 			ret = adc_channel_single_shot(dev->name, 1, &val);
+ 			break;
+ 		}

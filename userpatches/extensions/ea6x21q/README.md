@@ -1,6 +1,6 @@
 # SeekWave EA6521QF / SV6160 Wi-Fi and Bluetooth
 
-This is the existing H96 Max driver port, migrated into Armbian's native
+This is the existing EA6521QF driver port, migrated into Armbian's native
 directory-based extension layout.
 
 The driver source archive and firmware checksums are preserved from the
@@ -12,8 +12,7 @@ modules through DKMS:
 - skw
 - skwbt
 
-Firmware files are required locally at build time. They are excluded from
-Git because redistribution rights have not been established.
+Firmware files are required locally at build time. 
 
-Do not replace this source with an AIC8800 driver. The H96 Max uses the
+Do not replace this source with an AIC8800 driver. X88pro13 V1.5 uses the
 SeekWave EA6521QF/SV6160 SDIO device.

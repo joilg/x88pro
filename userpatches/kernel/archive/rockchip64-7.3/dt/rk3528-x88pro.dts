@@ -68,6 +68,20 @@
 		status = "disabled";
 	};
 
+	sai0: sai@ffb80000 {
+		compatible = "rockchip,rk3528-sai", "rockchip,rk3576-sai";
+		reg = <0x0 0xffb80000 0x0 0x1000>;
+		interrupts = <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&cru MCLK_SAI_I2S0>, <&cru HCLK_SAI_I2S0>;
+		clock-names = "mclk", "hclk";
+		dmas = <&dmac 1>, <&dmac 0>;
+		dma-names = "tx", "rx";
+		resets = <&cru SRST_M_SAI_I2S0>, <&cru SRST_H_SAI_I2S0>;
+		reset-names = "m", "h";
+		#sound-dai-cells = <0>;
+		status = "okay";
+	};
+
 	sai2: sai@ffb90000 {
 		compatible = "rockchip,rk3528-sai", "rockchip,rk3576-sai";
 		reg = <0x0 0xffb90000 0x0 0x1000>;
@@ -79,7 +93,7 @@
 		resets = <&cru SRST_M_SAI_I2S2>, <&cru SRST_H_SAI_I2S2>;
 		reset-names = "m", "h";
 		#sound-dai-cells = <0>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	acodec: audio-codec@ffe10000 {
@@ -90,7 +104,7 @@
 		resets = <&cru SRST_P_ACODEC>;
 		reset-names = "acodec";
 		#sound-dai-cells = <0>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	sai3: sai@ffb70000 {
@@ -105,7 +119,7 @@
 		resets = <&cru SRST_M_SAI_I2S3>, <&cru SRST_H_SAI_I2S3>;
 		reset-names = "m", "h";
 		#sound-dai-cells = <0>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	spdif: spdif@ffbc0000 {
@@ -117,7 +131,7 @@
 		dmas = <&dmac 7>;
 		dma-names = "tx";
 		#sound-dai-cells = <0>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	vop: vop@ff840000 {
@@ -234,16 +248,6 @@
 			alignment = <0x00 0x00002000>;
 			alloc-ranges = <0x00 0x00000000 0x00 0xffffffff>;
 		};
-
-		drm-cubic-lut {
-			compatible = "rockchip,drm-cubic-lut";
-			reg = <0x00 0x00 0x00 0x00>;
-		};
-
-		drm-logo {
-			compatible = "rockchip,drm-logo";
-			reg = <0x00 0x00 0x00 0x00>;
-		};
 	};
 	
 	ramoops@110000 {
@@ -282,7 +286,7 @@
 
 	analog-sound {
 		compatible = "simple-audio-card";
-		simple-audio-card,name = "H96 Max Analog";
+		simple-audio-card,name = "Analog";
 		simple-audio-card,format = "i2s";
 		simple-audio-card,mclk-fs = <256>;
 		simple-audio-card,bitclock-master = <&analog_sound_cpu>;
@@ -299,7 +303,7 @@
 
 	hdmi-sound {
 		compatible = "simple-audio-card";
-		simple-audio-card,name = "H96 Max HDMI";
+		simple-audio-card,name = "HDMI";
 		simple-audio-card,format = "i2s";
 		simple-audio-card,mclk-fs = <256>;
 		simple-audio-card,bitclock-master = <&hdmi_sound_cpu>;
@@ -316,15 +320,40 @@
 		};
 	};
 
+	bt_sco: bt-sco {
+		#sound-dai-cells = <0x01>;
+		compatible = "delta,dfbmcs320";
+		status = "okay";
+	};
+
+	bt_sound: bt-sound {
+		compatible = "simple-audio-card";
+		simple-audio-card,bitclock-inversion = <0x00>;
+		simple-audio-card,format = "dsp_a";
+		simple-audio-card,mclk-fs = <0x100>;
+		simple-audio-card,name = "rockchip,bt";
+		status = "okay";
+
+		simple-audio-card,codec {
+			sound-dai = <&bt_sco 1>;
+		};
+
+		simple-audio-card,cpu {
+			sound-dai = <&sai0>;
+		};
+	};
+
 	spdif_out: spdif-out {
 		compatible = "linux,spdif-dit";
 		#sound-dai-cells = <0>;
+		status = "okay";
 	};
 
 	spdif-sound {
 		compatible = "simple-audio-card";
-		simple-audio-card,name = "H96 Max SPDIF";
+		simple-audio-card,name = "ROCKCHIP,SPDIF";
 		simple-audio-card,mclk-fs = <128>;
+		status = "okay";
 
 		simple-audio-card,cpu {
 			sound-dai = <&spdif>;
@@ -464,29 +493,10 @@
 		vin-supply = <&vcc5v0_sys>;
 	};
 
-/*	vcc5v0_otg: regulator-vcc5v0-otg {
-		compatible = "regulator-fixed";
-		regulator-name = "vcc5v0_otg";
-		regulator-min-microvolt = <5000000>;
-		regulator-max-microvolt = <5000000>;
-		enable-active-high;
-		gpio = <&gpio4 RK_PC1 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&usb_otg_en>;
-		regulator-always-on;
-		regulator-boot-on;
-		vin-supply = <&vcc5v0_sys>;
-	};
-*/
 	sdio_pwrseq: sdio-pwrseq {
 		compatible = "mmc-pwrseq-simple";
-<<<<<<< Updated upstream
-		clocks = <&clkm1_32k_out>;
-		clock-names = "ext_clock";
-=======
->>>>>>> Stashed changes
 		pinctrl-names = "default";
-		pinctrl-0 = <&wifi_enable_h>;
+		pinctrl-0 = <&wifi_enable_h>,<&clkm1_32k_out>;
 		reset-gpios = <&gpio1 RK_PA6 GPIO_ACTIVE_LOW>;
 		post-power-on-delay-ms = <300>;
 		power-off-delay-us = <500>;
@@ -554,6 +564,14 @@
 			leds {
 				#address-cells = <2>;
 				#size-cells = <0>;
+				led@4,0 {
+					reg = <4 0>;
+					function = "mmc";
+				};
+				led@4,1 {
+					reg = <4 1>;
+					function = "usb";
+				};
 				led@4,2 {
 					reg = <4 2>;
 					function = "power";
@@ -568,20 +586,20 @@
 				};
 				led@4,5 {
 					reg = <4 5>;
-					function = "wlan-lo";
+					function = "wlan-hi";
 				};
 				led@4,6 {
 					reg = <4 6>;
-					function = "wlan-hi";
+					function = "wlan-lo";
 				};
 			};
 		};
 	};
 
-	seekwcn_sv6160lite {
+	seekwcn_sv6160lite: seekwcn-sv6160lite {
 		compatible = "seekwave,sv6160lite";
 		dma_type = <0x01>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	seekwcn_boot: seekwcn_boot {
@@ -591,7 +609,7 @@
 		pinctrl-0 = <&seekwcn_host_wake &seekwcn_chip_wake>;
 		host-wake-gpios = <&gpio1 RK_PC2 GPIO_ACTIVE_HIGH>;
 		chip-wake-gpios = <&gpio1 RK_PB4 GPIO_ACTIVE_HIGH>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	wireless_wlan: wireless-wlan {
@@ -605,9 +623,9 @@
 		interrupt-names = "host-wake";
 		pinctrl-names = "default";
 		pinctrl-0 = <&wifi_host_wake_irq>;
-		//WIFI,host_wake_irq = <&gpio1 RK_PA7 GPIO_ACTIVE_HIGH>;	// 39 wifi-host-wake-irq
-		//WIFI,reset_gpio = <&gpio1 RK_PA6 GPIO_ACTIVE_HIGH>;  		// 38 rkwifi_wlan_reset
-		status = "okay";
+		//WIFI,host_wake_irq = <&gpio1 RK_PA7 GPIO_ACTIVE_HIGH>;	
+		//WIFI,reset_gpio = <&gpio1 RK_PA6 GPIO_ACTIVE_HIGH>;
+		status = "disabled";
 	};
 
 
@@ -679,10 +697,6 @@
 
 };
 
-
-
-
-/* H96 CPU rail is PWM7, not the HT2 PWM1 assignment. */
 &cpu0 {
 	cpu-supply = <&vdd_cpu>;
 };
@@ -701,7 +715,7 @@
 
 
 
-/* H96 Ethernet uses the integrated RMII MAC/PHY path. */
+/* X88PRO Ethernet uses the integrated RMII MAC/PHY path. */
 &gmac0 {
 	clock_in_out = "output";
 	rx_delay = <0x3f>;
@@ -740,14 +754,14 @@
 	status = "okay";
 };
 
-/* Serial console inherited from the H96/HT2 board configuration. */
+/* Serial console inherited from the X88PRO/HT2 board configuration. */
 &uart0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart0m0_xfer>;
 	status = "okay";
 };
 
-/* Preserve the known H96 PWM routing. */
+/* Preserve the known X88PRO PWM routing. */
 &pwm0 {
 	status = "disabled";
 };
@@ -852,6 +866,10 @@
 	status = "okay";
 };
 
+&sai0 {
+	status = "okay";
+};
+
 &sai2 {
 	status = "okay";
 };
@@ -950,7 +968,7 @@
 		};
 
 		usb_otg_en: usb-otg-en {
-			rockchip,pins = <4 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;
+			rockchip,pins = <4 RK_PB4 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 

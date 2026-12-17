@@ -5,9 +5,10 @@
 
 /dts-v1/;
 #include "rk3528.dtsi"
+#include "rk3528-u-boot.dtsi"
 
 / {
-	model = "Generic RK3528";
+	model = "X88PRO13 TV BOX - RK3528";
 	compatible = "rockchip,rk3528";
 
 	aliases {
@@ -18,9 +19,9 @@
 
 	chosen {
 		stdout-path = "serial0:1500000n8";
+		u-boot,spl-boot-order = "same-as-spl", &sdmmc, &sdhci;
+		
 	};
-<<<<<<< Updated upstream
-=======
 
 	vdd_1v8_s3: regulator-vdd-1v8-s3 {
 		compatible = "regulator-fixed";
@@ -49,8 +50,13 @@
 		};
 	};
 
->>>>>>> Stashed changes
 };
+
+&saradc {
+	vref-supply = <&vdd_1v8_s3>;
+	status = "okay";
+};
+
 
 &sdhci {
 	bus-width = <8>;
@@ -76,8 +82,6 @@
 	pinctrl-0 = <&uart0m0_xfer>;
 	status = "okay";
 };
-<<<<<<< Updated upstream
-=======
 
 &cru {
 	bootph-all;
@@ -188,4 +192,3 @@
 
 
 
->>>>>>> Stashed changes

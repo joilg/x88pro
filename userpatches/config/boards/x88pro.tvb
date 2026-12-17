@@ -4,7 +4,7 @@ BOARD_VENDOR="rockchip"
 BOARDFAMILY="rk35xx"
 BOARD_MAINTAINER="joilg"
 INTRODUCED="2026"
-KERNEL_TARGET="vendor,current,edge"
+KERNEL_TARGET="vendor,current,edge,bleedingedge"
 IMAGE_PARTITION_TABLE="gpt"
 COMPRESS_OUTPUTIMAGE=xz
 
@@ -15,17 +15,11 @@ FULL_DESKTOP="yes"
 #DESKTOP_TIER="mid"
 
 BOOT_LOGO="desktop"
-#BOOTCONFIG="x88pro_rk3528_defconfig"
-#BOOTCONFIG="hinlink_rk3528_defconfig"
-BOOTCONFIG="rock-2-rk3528_defconfig"
+BOOTCONFIG="x88pro_rk3528_defconfig"
 BOOT_FDT_FILE="rockchip/rk3528-x88pro.dtb"
-# BOOT_FDT_FILE="rockchip/rk3528-h96max.dtb"
 BOOT_SCENARIO="spl-blobs"
 DEFAULT_CONSOLE="serial"
 SERIALCON="ttyS0"
-
-#SRC_CMDLINE="rootwait rootfstype=ext4 console=ttyS0,1500000 console=tty1 loglevel=7"
-#SRC_CMDLINE="rootwait rootfstype=ext4 earlycon=uart8250,mmio32,0xff9f0000 console=ttyS0,1500000 console=tty1 loglevel=7"
 
 # Same RK3528 DDR/BL31 blobs used by the native ROCK 2A/2F definitions.
 DDR_BLOB="rk35/rk3528_ddr_1056MHz_v1.14.bin"
@@ -47,7 +41,7 @@ enable_extension "radxa-aic8800"
 # Apply board CPU settings and mainline U-Boot configuration.
 function post_family_config__x88pro_mainline() {
 	case "${BRANCH}" in
-		current | edge)
+		current | edge | bleedingedge )
 			declare -g GOVERNOR="performance"
 			declare -g CPUBOOST="true"
 			display_alert "$BOARD" "Using mainline U-Boot for X88PRO / ${BRANCH}" "info"
@@ -58,7 +52,7 @@ function post_family_config__x88pro_mainline() {
 			declare -g BOOTBRANCH="tag:v2026.10"
 			declare -g BOOTPATCHDIR="v2026.10"
 			declare -g BOOTDIR="u-boot-${BOARD}"
-			declare -g UBOOT_TARGET_MAP="BL31=${RKBIN_DIR}/${BL31_BLOB} ROCKCHIP_TPL=${RKBIN_DIR}/${DDR_BLOB};;u-boot-rockchip.bin"
+			declare -g UBOOT_TARGET_MAP="BL31=${RKBIN_DIR}/${BL31_BLOB} ROCKCHIP_TPL=${RKBIN_DIR}/${DDR_BLOB};;idbloader.img u-boot.itb u-boot-rockchip.bin"
 			;;
 	esac
 	display_alert "$BOARD" "post_family_config:  Using ${BOOT_FDT_FILE} and SERIALCON=${SERIALCON} for ${BRANCH}" "info"
