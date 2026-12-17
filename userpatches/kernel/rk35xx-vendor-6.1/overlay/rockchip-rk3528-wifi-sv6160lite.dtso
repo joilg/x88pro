@@ -1,0 +1,13 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "hungsun,x88", "rockchip,rk3528";
+
+	fragment@0 {
+		target = <&seekwcn_sv6160lite>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+};

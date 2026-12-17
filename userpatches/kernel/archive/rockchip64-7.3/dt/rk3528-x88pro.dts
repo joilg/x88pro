@@ -9,10 +9,7 @@
 
 #include "rk3528.dtsi"
 
-// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-/*
- * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
- */
+// next should go into dtsi
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interrupt-controller/irq.h>
@@ -208,8 +205,8 @@
 
 
 / {
-	model = "Hungsun X88 TV box";
-	compatible = "hungsun,x88",  "rockchip,rk3528";
+	model = "Hugsun X88pro TV box";
+	compatible = "hugsun,x88",  "rockchip,rk3528";
 	version = "20261119m";
 
 	aliases {
@@ -483,14 +480,16 @@
 */
 	sdio_pwrseq: sdio-pwrseq {
 		compatible = "mmc-pwrseq-simple";
+<<<<<<< Updated upstream
 		clocks = <&clkm1_32k_out>;
 		clock-names = "ext_clock";
+=======
+>>>>>>> Stashed changes
 		pinctrl-names = "default";
 		pinctrl-0 = <&wifi_enable_h>;
 		reset-gpios = <&gpio1 RK_PA6 GPIO_ACTIVE_LOW>;
 		post-power-on-delay-ms = <300>;
 		power-off-delay-us = <500>;
-		mmc-pwrseq = <&sdio_pwrseq>;
 		status = "okay";
 	};
 
@@ -509,7 +508,7 @@
 		pinctrl-0 = <&fd6551_pins>;
 		sck-gpios = <&gpio4 RK_PA4 GPIO_ACTIVE_HIGH>;
 		mosi-gpios = <&gpio4 RK_PA6 GPIO_ACTIVE_HIGH>;
-		cs-gpios = <&gpio4 RK_PA5 GPIO_ACTIVE_HIGH>;
+		cs-gpios = <&gpio4 RK_PA5 GPIO_ACTIVE_LOW>;
 		num-chipselects = <1>;
 
 		display@0 {
@@ -619,8 +618,7 @@
         reset-gpios = <&gpio1 RK_PC1 GPIO_ACTIVE_HIGH>;  
         vbat-gpios = <&gpio1 RK_PC2 GPIO_ACTIVE_HIGH>;     
         host-wakeup-gpios = <&gpio1 RK_PC2 GPIO_ACTIVE_HIGH>; 
-		status = "disabled
-		";
+		status = "disabled";
 	};
 */
 	wireless_bluetooth: wireless-bluetooth {
@@ -634,8 +632,7 @@
 		status = "okay";
 	};
 
-/*
-	rga: rga@ff440000 {
+/*	rga: rga@ff440000 {
 			compatible = "rockchip,rk3562-rga";
 			reg = <0x0 0xff440000 0x0 0xf00>;
 			interrupts = <GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>;
@@ -678,13 +675,7 @@
 			power-domains = <&power RK3562_PD_RGA>;
 			#iommu-cells = <0>;
 	};
-
-
 */
-
-
-
-
 
 };
 
@@ -722,17 +713,17 @@
 	status = "disabled";
 };
 
-/*
- * Internal eMMC, enabled for read-only dumps. Plain high-speed mode only:
- * the 1.8 V I/O rail is not described, so HS200/HS400 stay off.
- */
+
 &sdhci {
 	bus-width = <8>;
 	cap-mmc-highspeed;
-	max-frequency = <52000000>;
+	mmc-hs200-1_8v;
 	no-sd;
 	no-sdio;
 	non-removable;
+	// fixed-emmc-driver-type = <0x04>;
+	vmmc-supply = <&vcc_3v3_s3>;
+	vqmmc-supply = <&vdd_1v8_s3>;
 	status = "okay";
 };
 
@@ -741,15 +732,11 @@
 	cap-mmc-highspeed;
 	cap-sd-highspeed;
 	disable-wp;
-	max-frequency = <150000000>;
-	vqmmc-supply = <&vccio_sd>;
-	vmmc-supply = <&vcc_sd>;
-
 	sd-uhs-sdr104;
-	sd-uhs-sdr50;
 	/delete-property/ sd-uhs-sdr25;
 	/delete-property/ sd-uhs-sdr12;
-
+	vqmmc-supply = <&vccio_sd>;
+	vmmc-supply = <&vcc_sd>;
 	status = "okay";
 };
 
@@ -766,7 +753,7 @@
 };
 
 &pwm1 {
-	status = "disabled";
+	status = "okay";
 };
 
 &pwm2 {

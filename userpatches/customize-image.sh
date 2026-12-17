@@ -18,12 +18,21 @@ BOARD=$3
 BUILD_DESKTOP=$4
 
 Main() {
-	cp -r /tmp/overlay/* /
-	chmod +x /root/provisioning.sh
-	sync
-
+	case $BOARD in
+		x88pro)
+			cp -r /tmp/overlay/* /
+			chmod +x /root/provisioning.sh
+			sync
+			;;
+		x88pro13)
+			cp -r /tmp/overlay/* /
+			chmod +x /root/provisioning.sh
+			sync
+			;;
+		*)
+			# your code here
+			;;
+	esac
 } # Main
-
-
 
 Main "$@"

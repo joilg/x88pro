@@ -1,56 +1,63 @@
 # Armbian for X88PRO13 TV Box
+## WORK IN PROGRESS
+### Build:
+	git clone --branch < Armbian Branch>  https://github.com/armbian/build build
+	git clone --branch < Version >        https://github.com/joilg/x88pro x88pro  
+	cp -R ./x88pro/userpatches build/
+	cd build/  
+	./compile.sh BOARD=x88pro    # select kernel branch, OS release, desktop image  
+	or 
+	./compile.sh x88pro     # for edge image 
+	./compile.sh x88prov	# for vendor image 
+### Flash to mmc on linux: 
+	xz -dc output/images/Armbian-unofficial_27.02.0-trunk_X88pro_trixie_edge_7.3.7.img.xz | sudo dd of=/dev/sdX bs=4M status=progress
+#### What’s new:
+#### 17.12.2026
+	armbian branch:  v26.11.0-trunk.166
+	Version:         V0.9
+##### EDGE:
+	Linux x88pro 7.3.9-edge-rockchip64 
+##### Vendor
+	Linux x88pro 6.1.172-vendor-rk35xx
+##### Both:
+rewrite setup for wlan in /root/provisioning   
+Icons for lan, wlan, Bluetooth in front display
+reboot after first boot only for vendor branch nessesary
 
-### WORK IN PROGRESS
+#### 27.11.2026
+	X88pro13 TV testet with  box  and Armbian build  branch v26.8.0-trunk.121
 
+	git clone --branch v26.11.0-trunk.140 https://github.com/armbian/build build
+	git clone  https://github.com/joilg/x88pro x88pro  
+	cp -R ./x88pro/userpatches build/
+	cd build/  
 
-## What’s new: 
-27.11.2026
-X88pro13 TV testet with  box  and Armbian build  branch v26.8.0-trunk.121
-
-git clone --branch v26.11.0-trunk.140 https://github.com/armbian/build build
-git clone  https://github.com/joilg/x88pro x88pro  
-cp -R ./x88pro/userpatches build/
-cd build/  
-
-./compile.sh BOARD=x88pro    # select kernel branch, OS release, desktop image  
-./compile.sh x88pro     # edge 
-./compile.sh x88prov	# vendor 
-Version 0.8
-
-+++vendor+++										
-BOOT				yes
-VERSION				v26.11 rolling
-KERNEL				Linux x88pro 6.1.172-vendor-rk35xx
-mmc					yes
-emmc				yes
-NETWORK				100Mbs
-WIRELESS PCBv1.1	yes
-WIRELESS PCBv1.5	yes
-WIRELESS PCBv1.7	?       *)
-USB					500M 						
-HDMI				yes
-HDMI-audio			yes
-IR-RemoteC			yes
-armbian-debug:		https://paste.armbian.com/cufemawafesabatu		
-
-
-+++edge+++
-BOOT				yes
-VERSION				v26.11 rolling
-KERNEL				Linux x88pro 7.3.6-edge-rockchip64
-mmc					yes
-emmc				yesNETWORK				100Mbs
-WIRELESS PCBv1.1	yes
-WIRELESS PCBv1.5	yes
-WIRELESS PCBv1.7	?
-USB					500M 						
-HDMI				yes
-HDMI-audio			yes
-IR-RemoteC			yes
-
-armbian-debug:		https://paste.armbian.com/difohavajuhefoja
+	./compile.sh BOARD=x88pro    # select kernel branch, OS release, desktop image  
+	./compile.sh x88pro     # edge 
+	./compile.sh x88prov	# vendor 
+	Version 0.8
 
 
+	|device|vendor|edge|
+	| --- | --- | --- | --- |
+	|BOOT|yes|yes|yes|no|
+	|VERSION|v26.11 rolling
+	|KERNEL|Linux x88pro 6.1.172-vendor-rk35xx |Linux x88pro 7.3.6-edge-rockchip64 |Linux x88pro 7.3.6-edge-rockchip64 |Linux x88pro 7.3.6-edge-rockchip64|
+	|mmc|yes
+	|emmc|yes|yes|yes|yes
+	|flash to emmc|yes|yes|yes|yes|
+	|NETWORK|100Mbs
+	|WiFi AIC8800|yes
+	|WiFi EA6521|yes
+	|WiFi SV6521|yes      *)
+	|USB2|480M |
+	|USB3|5G |
+	|HDMI|yes
+	|HDMI-audio|yes
+	|Frontdisplay
+	IR-RemoteC|yes
+	|Desktop
+	armbian-debug:|https://paste.armbian.com/cufemawafesabatu|
 ----------------------------------------------------------
 22.6.2026
 * add first support  for current and edge kernel
@@ -90,12 +97,8 @@ armbian-debug:		https://paste.armbian.com/difohavajuhefoja
 
 ### Status
 
-HDMI, LAN, WiFi is OK
+see Whats new
  
-- some Tests required
-
- 
-
 ## Building Armbian 
 
 Rockchip rk3528 is now supported by Armbian. Use my patch to build Image for X88Pro13.
@@ -163,6 +166,9 @@ after building, find the compressed image in build/output/images
 ### EMMC
  
   Armbian build do not support writing to eMMC for TV Boxes.  Do not use  armbian-install to flash eMMC! 
+  
+  Command Write Image to EMMC:
+		x88pro-install-emmc
 
 ## Maintainers
 

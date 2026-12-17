@@ -1,0 +1,161 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: John Doe <john.doe@somewhere.on.planet>
+Date: Wed, 9 Dec 2026 14:21:05 +0000
+Subject: Patching kernel rk35xx files
+ arch/arm64/boot/dts/rockchip/overlay/Makefile
+ arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-aic8800.dts
+ arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160.dts
+ arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160lite.dts
+ arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-aic8800.dts
+ arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160.dts
+ arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160lite.dts
+
+Signed-off-by: John Doe <john.doe@somewhere.on.planet>
+---
+ arch/arm64/boot/dts/rockchip/overlay/Makefile                            |  6 +++++
+ arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-aic8800.dts             | 13 ++++++++++
+ arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160.dts              | 13 ++++++++++
+ arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160lite.dts          | 13 ++++++++++
+ arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-aic8800.dts    | 13 ++++++++++
+ arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160.dts     | 13 ++++++++++
+ arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160lite.dts | 13 ++++++++++
+ 7 files changed, 84 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/overlay/Makefile b/arch/arm64/boot/dts/rockchip/overlay/Makefile
+index 56d0985bd928..7de26da695be 100644
+--- a/arch/arm64/boot/dts/rockchip/overlay/Makefile
++++ b/arch/arm64/boot/dts/rockchip/overlay/Makefile
+@@ -146,10 +146,16 @@ dtbo-$(CONFIG_ARCH_ROCKCHIP) += \
+ 	khadas-edge2-cam2.dtbo \
+ 	khadas-edge2-cam3.dtbo \
+ 	nanopi-m6-display-dsi0-yx35.dtbo \
+ 	nanopi-m6-display-dsi1-yx35.dtbo \
+ 	nanopi-m6-spi-nor-flash.dtbo \
++	rk3528-wifi-aic8800.dtbo \
++	rk3528-wifi-sv6160.dtbo \
++	rk3528-wifi-sv6160lite.dtbo \
++	rockchip-rk3528-wifi-aic8800.dtbo \
++	rockchip-rk3528-wifi-sv6160.dtbo \
++	rockchip-rk3528-wifi-sv6160lite.dtbo \
+ 	rockchip-rk3588-dmc-oc-3500mhz.dtbo \
+ 	rockchip-rk3588-opp-oc-24ghz.dtbo \
+ 	rockchip-rk3588-panthor-gpu.dtbo \
+ 	rk3528-rock-2-enable-pcie.dtbo \
+ 	rk3566-roc-pc-sata2.dtbo \
+diff --git a/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-aic8800.dts b/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-aic8800.dts
+new file mode 100644
+index 000000000000..4b6d87b74fb5
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-aic8800.dts
+@@ -0,0 +1,13 @@
++/dts-v1/;
++/plugin/;
++
++/ {
++	compatible = "hungsun,x88", "rockchip,rk3528";
++
++	fragment@0 {
++		target = <&wireless_wlan>;
++		__overlay__ {
++			status = "okay";
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160.dts b/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160.dts
+new file mode 100644
+index 000000000000..f4ccc28ff408
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160.dts
+@@ -0,0 +1,13 @@
++/dts-v1/;
++/plugin/;
++
++/ {
++	compatible = "hungsun,x88", "rockchip,rk3528";
++
++	fragment@0 {
++		target = <&seekwcn_boot>;
++		__overlay__ {
++			status = "okay";
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160lite.dts b/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160lite.dts
+new file mode 100644
+index 000000000000..d3380e2e2a4a
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/overlay/rk3528-wifi-sv6160lite.dts
+@@ -0,0 +1,13 @@
++/dts-v1/;
++/plugin/;
++
++/ {
++	compatible = "hungsun,x88", "rockchip,rk3528";
++
++	fragment@0 {
++		target = <&seekwcn_sv6160lite>;
++		__overlay__ {
++			status = "okay";
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-aic8800.dts b/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-aic8800.dts
+new file mode 100644
+index 000000000000..4b6d87b74fb5
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-aic8800.dts
+@@ -0,0 +1,13 @@
++/dts-v1/;
++/plugin/;
++
++/ {
++	compatible = "hungsun,x88", "rockchip,rk3528";
++
++	fragment@0 {
++		target = <&wireless_wlan>;
++		__overlay__ {
++			status = "okay";
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160.dts b/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160.dts
+new file mode 100644
+index 000000000000..f4ccc28ff408
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160.dts
+@@ -0,0 +1,13 @@
++/dts-v1/;
++/plugin/;
++
++/ {
++	compatible = "hungsun,x88", "rockchip,rk3528";
++
++	fragment@0 {
++		target = <&seekwcn_boot>;
++		__overlay__ {
++			status = "okay";
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160lite.dts b/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160lite.dts
+new file mode 100644
+index 000000000000..d3380e2e2a4a
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/overlay/rockchip-rk3528-wifi-sv6160lite.dts
+@@ -0,0 +1,13 @@
++/dts-v1/;
++/plugin/;
++
++/ {
++	compatible = "hungsun,x88", "rockchip,rk3528";
++
++	fragment@0 {
++		target = <&seekwcn_sv6160lite>;
++		__overlay__ {
++			status = "okay";
++		};
++	};
++};
+-- 
+Created with Armbian build tools https://github.com/armbian/build
+
