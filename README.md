@@ -121,6 +121,10 @@ Rockchip rk3528 is now supported by Armbian. Use my patch to build Image for X88
 	$ cd build  
 	$ ./compile.sh x88pro_desktop build BOARD=x88pro BRANCH=vendor BUILD_DESKTOP=yes BUILD_MINIMAL=no DESKTOP_APPGROUPS_SELECTED='browsers desktop_tools editors internet multimedia programming remote_desktop' DESKTOP_ENVIRONMENT=gnome DESKTOP_ENVIRONMENT_CONFIG_NAME=config_base KERNEL_CONFIGURE=no RELEASE=noble
 
+### Build and test with GitHub Actions
+
+The **Build and test Armbian images** workflow builds both the edge (`x88pro`) and vendor (`x88prov`) configurations with Armbian build `v26.11.0-trunk.166` when userpatches or the workflow change, and can also be started manually from the Actions tab. It uploads each compressed image as a seven-day artifact after checking its XZ stream, SHA-256 checksum, and GPT partition table. These checks do not replace boot testing on X88pro hardware.
+
 ## Install
 
 #### Install Armbian on MicroSD Card
