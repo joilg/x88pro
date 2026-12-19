@@ -26,7 +26,7 @@ Add Armbian image build workflow #1
 
 Workflow file for this run
 .github/workflows/build-armbian.yml at f1446b4
-name: Build and test Armbian images
+name: Build and test actual x88pro Armbian images
 
 on:
   pull_request:
