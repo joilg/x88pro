@@ -1,33 +1,3 @@
-
-Skip to content
-
-    joilg
-    x88pro
-
-Repository navigation
-
-    Code
-    Issues3 (3)
-    Pull requests
-    Agents
-    Discussions
-    Actions
-    Projects
-    Wiki
-    Security and quality
-    Insights
-    Settings
-
-Build and test Armbian images
-Add Armbian image build workflow #1
-
-    All jobs
-    Run details
-
-Workflow file for this run
-.github/workflows/build-armbian.yml at f1446b4
-name: Build and test Armbian images
-
 on:
   pull_request:
     paths:
@@ -115,17 +85,3 @@ jobs:
 
       - name: Verify compressed images and partition tables
         run: bash scripts/test-armbian-image.sh image-artifacts
-Footer
-© 2026 GitHub, Inc.
-Footer navigation
-
-    Terms
-    Privacy
-    Security
-    Status
-    Community
-    Docs
-    Contact
-    Manage cookies
-    Do not share my personal information
-
