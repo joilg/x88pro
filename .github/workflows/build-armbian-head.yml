@@ -1,0 +1,131 @@
+
+Skip to content
+
+    joilg
+    x88pro
+
+Repository navigation
+
+    Code
+    Issues3 (3)
+    Pull requests
+    Agents
+    Discussions
+    Actions
+    Projects
+    Wiki
+    Security and quality
+    Insights
+    Settings
+
+Build and test Armbian images
+Add Armbian image build workflow #1
+
+    All jobs
+    Run details
+
+Workflow file for this run
+.github/workflows/build-armbian.yml at f1446b4
+name: Build and test Armbian images
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/build-armbian.yml"
+      - "scripts/test-armbian-image.sh"
+      - "userpatches/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-armbian.yml"
+      - "scripts/test-armbian-image.sh"
+      - "userpatches/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.profile }} image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: edge
+            config: x88pro
+          - profile: vendor
+            config: x88prov
+    steps:
+      - name: Check out X88pro patches
+        uses: actions/checkout@v4
+
+      - name: Check out Armbian build framework
+        run: git clone --depth 1 https://github.com/armbian/build.git build
+
+      - name: Install X88pro userpatches
+        run: |
+          mkdir -p build/userpatches
+          cp -a userpatches/. build/userpatches/
+      - name: Build image
+        working-directory: build
+        run: ./compile.sh "${{ matrix.config }}"
+
+      - name: Prepare image artifact
+        working-directory: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t images < <(find output/images -maxdepth 1 -type f -name '*.img.xz' -size +0c | sort)
+          if [[ "${#images[@]}" -ne 1 ]]; then
+            printf 'Expected exactly one non-empty compressed image, found %s\n' "${#images[@]}" >&2
+            find output/images -maxdepth 1 -type f -printf '%f (%s bytes)\n' >&2 || true
+            exit 1
+          fi
+          mkdir -p ../image-artifacts
+          image_name="$(basename "${images[0]}")"
+          artifact_name="${{ matrix.profile }}-${image_name}"
+          cp "${images[0]}" "../image-artifacts/$artifact_name"
+          (cd ../image-artifacts && sha256sum "$artifact_name" > "$artifact_name.sha256")
+      - name: Upload image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: armbian-${{ matrix.profile }}
+          path: image-artifacts/*
+          if-no-files-found: error
+          retention-days: 7
+
+  test:
+    name: Test built images
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out image test
+        uses: actions/checkout@v4
+
+      - name: Download built images
+        uses: actions/download-artifact@v4
+        with:
+          pattern: armbian-*
+          path: image-artifacts
+          merge-multiple: true
+
+      - name: Verify compressed images and partition tables
+        run: bash scripts/test-armbian-image.sh image-artifacts
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+
+    Terms
+    Privacy
+    Security
+    Status
+    Community
+    Docs
+    Contact
+    Manage cookies
+    Do not share my personal information
+
