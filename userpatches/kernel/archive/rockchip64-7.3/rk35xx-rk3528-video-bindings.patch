@@ -10,15 +10,6 @@ index 83d7e7c..a696646 100644
                - rockchip,rk3576-iommu
                - rockchip,rk3576-npu-iommu
                - rockchip,rk3588-iommu
-@@ -56,7 +57,7 @@ properties:
-     items:
-       - const: aclk
-       - const: iface
--      - const: npu
-+      - enum: [npu, hevc_cabac]
-       - const: aclk_cbuf
-       - const: hclk_cbuf
- 
 @@ -94,11 +95,27 @@ allOf:
          clock-names:
            minItems: 5
