@@ -867,6 +867,8 @@
 };
 
 &sai0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2s0m0_pins>;
 	status = "okay";
 };
 
@@ -1032,6 +1034,17 @@
 	wireless-bluetooth {
 		uart2m1_gpios: uart2m1-gpios {
 			rockchip,pins = <1 RK_PB2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	i2s0 {
+		i2s0m0_pins: i2s0m0-pins {
+			rockchip,pins =
+				<3 RK_PB4 1 &pcfg_pull_none>,
+				<3 RK_PB5 1 &pcfg_pull_none>,
+				<3 RK_PB6 1 &pcfg_pull_none>,
+				<3 RK_PB7 1 &pcfg_pull_none>,
+				<3 RK_PC0 1 &pcfg_pull_none>;
 		};
 	};
 

@@ -58,3 +58,11 @@ function post_family_config__x88pro_mainline() {
 	display_alert "$BOARD" "post_family_config:  Using ${BOOT_FDT_FILE} and SERIALCON=${SERIALCON} for ${BRANCH}" "info"
 }
 
+# Enable the audio codecs described by the edge device tree. SND_SOC_RK3528 is
+# provided by rk35xx-rk3528-audio-codec.patch; SND_SOC_BT_SCO is mainline.
+function custom_kernel_config__x88pro_audio_codecs() {
+	if [[ "${BRANCH}" == "edge" ]]; then
+		opts_m+=(SND_SOC_RK3528 SND_SOC_BT_SCO)
+	fi
+}
+
