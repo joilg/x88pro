@@ -68,6 +68,28 @@
 		status = "disabled";
 	};
 
+	rga_mmu: iommu@ff850f00 {
+		compatible = "rockchip,rk3528-rga-iommu", "rockchip,rk3568-iommu";
+		reg = <0x0 0xff850f00 0x0 0x100>;
+		interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&cru ACLK_RGA2E>, <&cru HCLK_RGA2E>;
+		clock-names = "aclk", "iface";
+		#iommu-cells = <0>;
+		status = "okay";
+	};
+
+	rga: rga@ff850000 {
+		compatible = "rockchip,rk3562-rga";
+		reg = <0x0 0xff850000 0x0 0xf00>;
+		interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&cru ACLK_RGA2E>, <&cru HCLK_RGA2E>, <&cru CLK_CORE_RGA2E>;
+		clock-names = "aclk", "hclk", "sclk";
+		resets = <&cru SRST_CORE_RGA2E>, <&cru SRST_A_RGA2E>, <&cru SRST_H_RGA2E>;
+		reset-names = "core", "axi", "ahb";
+		iommus = <&rga_mmu>;
+		status = "okay";
+	};
+
 	sai0: sai@ffb80000 {
 		compatible = "rockchip,rk3528-sai", "rockchip,rk3576-sai";
 		reg = <0x0 0xffb80000 0x0 0x1000>;
